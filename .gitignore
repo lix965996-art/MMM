@@ -1,0 +1,38 @@
+# Packaged runtime and installer payloads
+/runtime/
+/locales/
+*.exe
+/Modex-MH-Agent.exe
+/Uninstall Modex-MH-Agent.exe
+/miktex-setup.exe
+
+# Electron/Chromium binary build artifacts at the package root
+/chrome_*.pak
+/d3dcompiler_47.dll
+/ffmpeg.dll
+/icudtl.dat
+/libEGL.dll
+/libGLESv2.dll
+/resources.pak
+/snapshot_blob.bin
+/v8_context_snapshot.bin
+/vk_swiftshader.dll
+/vk_swiftshader_icd.json
+/vulkan-1.dll
+/LICENSE.electron.txt
+/LICENSES.chromium.html
+/uninstallerIcon.ico
+
+# Temporary repair backups and generated caches
+/backup_before_cleanup/
+*.corrupt-*
+*.tmp
+*.log
+__pycache__/
+*.cpython-*.pyc
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
