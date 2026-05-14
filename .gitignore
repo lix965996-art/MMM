@@ -25,6 +25,7 @@
 
 # Temporary repair backups and generated caches
 /backup_before_cleanup/
+/backup_pyc/
 *.corrupt-*
 *.tmp
 *.log

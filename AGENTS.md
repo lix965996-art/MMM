@@ -22,13 +22,17 @@ Read this file before exploring the project. Keep it short and update it when th
   `backup_before_cleanup/index-DrTdRyfH.js.bak`
 - The bad backup file `resources/app/dist/assets/index-DrTdRyfH.js.corrupt-20260514-checked` was deleted.
 - All `__pycache__` directories were deleted.
-- `resources/app/dist/assets/index-DrTdRyfH.js` currently shows as modified in Git. Do not overwrite or revert it without checking with the user.
+- `resources/app/dist/assets/index-DrTdRyfH.js` currently shows as modified in Git and fails `node --check` with `SyntaxError: Unexpected number`. Do not overwrite or revert it without checking with the user.
+- Reconstructed backend `.py` files now exist for formerly `.pyc`-only modules under `resources/app/backend/models`, `routers`, and `services`.
 
 ## Important Fixes Already Made
 
 - `resources/app/backend/routers/settings.py` was rewritten as clean ASCII source.
 - `/api/settings` now returns `{ "settings": ... }`, matching the frontend expectation.
 - Settings save logic now skips masked sensitive values correctly.
+- Reconstructed backend route compatibility was fixed:
+  - workflow list/create routes are `/api/workflows`, not `/api/workflows/`
+  - checkpoint routes are `/api/workflows/{wf_id}/checkpoints/current` and `/api/workflows/{wf_id}/checkpoints/resolve`
 - Sensitive keys include:
   - `minimax_api_key`
   - `gemini_api_key`
@@ -52,11 +56,7 @@ Read this file before exploring the project. Keep it short and update it when th
 
 ## Known Risks
 
-- Many backend modules only exist as `.pyc`, not `.py` source:
-  - `routers/editor.pyc`
-  - `routers/workflows.pyc`
-  - `services/workflow_engine.pyc`
-  - `services/state_store.pyc`
+- Backend `.py` files reconstructed from `.pyc` compile and import successfully, and their OpenAPI route list matches the running backend. Treat them as recovered source, not guaranteed original source.
 - Frontend source is not present; only the built JS/CSS bundle exists.
 - `resources/app/skills/` is large because it contains fonts and templates.
 - Several fonts are duplicated across LaTeX template folders. Do not delete them casually, because templates may rely on local relative paths.
