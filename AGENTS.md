@@ -22,7 +22,8 @@ Read this file before exploring the project. Keep it short and update it when th
   `backup_before_cleanup/index-DrTdRyfH.js.bak`
 - The bad backup file `resources/app/dist/assets/index-DrTdRyfH.js.corrupt-20260514-checked` was deleted.
 - All `__pycache__` directories were deleted.
-- `resources/app/dist/assets/index-DrTdRyfH.js` currently shows as modified in Git and fails `node --check` with `SyntaxError: Unexpected number`. Do not overwrite or revert it without checking with the user.
+- `resources/app/dist/assets/index-DrTdRyfH.js` was repaired after a license-status snippet introduced `SyntaxError: Unexpected number`; it now passes `node --check`.
+- The JS bundle still has local modifications compared with Git, including disclaimer/localStorage behavior and asset-reference related changes. Do not revert them without checking with the user.
 - Reconstructed backend `.py` files now exist for formerly `.pyc`-only modules under `resources/app/backend/models`, `routers`, and `services`.
 
 ## Important Fixes Already Made
@@ -33,6 +34,7 @@ Read this file before exploring the project. Keep it short and update it when th
 - Reconstructed backend route compatibility was fixed:
   - workflow list/create routes are `/api/workflows`, not `/api/workflows/`
   - checkpoint routes are `/api/workflows/{wf_id}/checkpoints/current` and `/api/workflows/{wf_id}/checkpoints/resolve`
+- The frontend bundle's `function o1` license-status check was restored to the valid Git version after comparing the broken local snippet.
 - Sensitive keys include:
   - `minimax_api_key`
   - `gemini_api_key`
